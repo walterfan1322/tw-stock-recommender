@@ -7,8 +7,8 @@ offline_store:
   port: 5432
   database: tw_stock
   db_schema: public
-  user: postgres
-  password: postgres
+  user: ${POSTGRES_USER:-postgres}
+  password: ${POSTGRES_PASSWORD}
 online_store:
   type: redis
   connection_string: localhost:6379

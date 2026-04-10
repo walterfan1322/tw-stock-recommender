@@ -16,7 +16,7 @@ if [ ! -f .env ]; then
     fi
     # 確保有 API_KEY
     if ! grep -q "^API_KEY=" .env 2>/dev/null; then
-        echo "API_KEY=dev-key-123" >> .env
+        echo "API_KEY=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" >> .env
     fi
     echo "[OK] 已建立 .env 檔案"
 else
@@ -65,7 +65,9 @@ fi
 # ── 4. 啟動 Docker 服務 ──
 echo ""
 echo "[啟動] docker compose up --build ..."
-export API_KEY="${API_KEY:-dev-key-123}"
+if [ -z "${API_KEY}" ]; then
+    export API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+fi
 docker compose up --build -d
 
 echo "[等待] 等待服務啟動 ..."

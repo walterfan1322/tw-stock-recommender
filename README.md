@@ -67,7 +67,7 @@ data/ingest/fundamentals.csv         # 基本面（ROE, EPS, 營收年增率）
 
 ```bash
 # 1. 設定環境變數
-export API_KEY="dev-key-123"
+export API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 
 # 2. 啟動 Docker 服務
 docker compose up --build -d
@@ -113,7 +113,7 @@ API 文件：**http://localhost:8000/docs**（Swagger UI）
 
 所有非 health 端點都需要 API Key，放在 Header：
 ```
-X-API-Key: dev-key-123
+X-API-Key: <YOUR_API_KEY>
 ```
 
 | 端點 | 方法 | 說明 |
@@ -131,11 +131,11 @@ X-API-Key: dev-key-123
 curl http://localhost:8000/health
 
 # 取得最新推薦（前 10 檔）
-curl -H "X-API-Key: dev-key-123" \
+curl -H "X-API-Key: <YOUR_API_KEY>" \
   "http://localhost:8000/recommendations/latest?strategy=tw_multifactor&top=10"
 
 # 執行回測
-curl -X POST -H "X-API-Key: dev-key-123" -H "Content-Type: application/json" \
+curl -X POST -H "X-API-Key: <YOUR_API_KEY>" -H "Content-Type: application/json" \
   -d '{"start":"2024-06-01","end":"2025-06-01","strategy":"tw_multifactor","top":20}' \
   http://localhost:8000/backtests
 ```

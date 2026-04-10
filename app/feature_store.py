@@ -121,7 +121,7 @@ def get_feature_store_config_path() -> Path:
 
 def _get_database_url() -> str:
     settings = get_settings()
-    return getattr(settings, "database_url", "postgresql://postgres:postgres@localhost:5432/tw_stock")
+    return getattr(settings, "database_url", "")
 
 
 def _get_postgres_offline_store_config() -> dict[str, Any]:
@@ -131,8 +131,8 @@ def _get_postgres_offline_store_config() -> dict[str, Any]:
         "port": 5432,
         "database": "tw_stock",
         "db_schema": "public",
-        "user": "postgres",
-        "password": "postgres",
+        "user": os.getenv("POSTGRES_USER", "postgres"),
+        "password": os.getenv("POSTGRES_PASSWORD", ""),
     }
     try:
         url = make_url(_get_database_url())
@@ -148,8 +148,8 @@ def _get_postgres_offline_store_config() -> dict[str, Any]:
         "port": int(url.port or 5432),
         "database": url.database or "tw_stock",
         "db_schema": os.getenv("FEAST_DB_SCHEMA", "public"),
-        "user": url.username or "postgres",
-        "password": url.password or "postgres",
+        "user": url.username or os.getenv("POSTGRES_USER", "postgres"),
+        "password": url.password or os.getenv("POSTGRES_PASSWORD", ""),
     }
 
 

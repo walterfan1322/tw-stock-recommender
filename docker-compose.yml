@@ -3,8 +3,8 @@ services:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?請在 .env 設定 POSTGRES_PASSWORD}
       POSTGRES_DB: tw_stock
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -30,7 +30,7 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       API_KEY: ${API_KEY}
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/tw_stock
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/tw_stock
       FEATURE_CACHE_DIR: /app/data/feature_cache
       DAGSTER_ENABLED: "true"
       DAGSTER_URL: http://dagster:3000/graphql
@@ -75,7 +75,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/tw_stock
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/tw_stock
       FEATURE_CACHE_DIR: /app/data/feature_cache
       DAGSTER_HOME: /app
       REDIS_URL: redis://redis:6379
