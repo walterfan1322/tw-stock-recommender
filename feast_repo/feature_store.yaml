@@ -1,0 +1,22 @@
+project: tw_stock
+registry: data/feast/registry.db
+provider: local
+offline_store:
+  type: postgres
+  host: localhost
+  port: 5432
+  database: tw_stock
+  db_schema: public
+  user: postgres
+  password: postgres
+online_store:
+  type: redis
+  connection_string: localhost:6379
+offline_source:
+  table: public.feature_observations
+  table_name: feature_observations
+  schema: public
+  timestamp_field: trade_date
+  entity_key: symbol
+  created_timestamp_column: created_at
+entity_key_serialization_version: 2

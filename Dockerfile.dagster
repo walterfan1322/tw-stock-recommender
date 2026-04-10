@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# 與 API 容器保持一致的基礎系統依賴，並補齊 Dagster 需要的編譯環境。
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends gcc libpq-dev libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml /app/pyproject.toml
+COPY app /app/app
+COPY config /app/config
+COPY alembic /app/alembic
+COPY alembic.ini /app/alembic.ini
+COPY data_fetcher_prices_fast.py /app/data_fetcher_prices_fast.py
+COPY data_fetcher_institutional.py /app/data_fetcher_institutional.py
+COPY data_fetcher_margin.py /app/data_fetcher_margin.py
+COPY dagster_defs.py /app/dagster_defs.py
+COPY workspace.yaml /app/workspace.yaml
+COPY dagster.yaml /app/dagster.yaml
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir ".[dagster]"
+
+RUN mkdir -p /app/data/dagster
+
+EXPOSE 3000
+
+CMD ["sh", "-c", "dagster-daemon run -w workspace.yaml & dagster-webserver -h 0.0.0.0 -p 3000 -w workspace.yaml"]

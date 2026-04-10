@@ -1,0 +1,5 @@
+app_name: tw-stock-recommender
+env: local
+database_url: postgresql://postgres:postgres@localhost:5432/tw_stock
+feature_cache_dir: data/feature_cache
+api_key: ""

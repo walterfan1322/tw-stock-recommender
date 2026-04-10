@@ -1,0 +1,6 @@
+# Dagster 工作區配置
+# 告知 dagster-webserver / dagster-daemon 從哪裡載入 Asset 定義
+load_from:
+  - python_file:
+      relative_path: dagster_defs.py
+      working_directory: /app

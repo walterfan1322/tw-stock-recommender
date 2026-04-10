@@ -1,0 +1,17 @@
+# Dagster Instance 配置
+# 使用 SQLite 儲存執行記錄（無需另建資料庫服務）
+# 資料目錄掛載於 /app/data/dagster/（與其他 data 目錄共用 volume）
+
+storage:
+  sqlite:
+    base_dir: /app/data/dagster
+
+# 排程器：使用內建 Daemon Scheduler
+scheduler:
+  module: dagster._core.scheduler
+  class: DagsterDaemonScheduler
+
+# 執行紀錄（run launcher）：本機 subprocess
+run_launcher:
+  module: dagster._core.launcher.default_run_launcher
+  class: DefaultRunLauncher

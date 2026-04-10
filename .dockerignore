@@ -1,0 +1,12 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.claude/
+docs/
+tests/
+tw_stock_recommender.egg-info/
+.git/
